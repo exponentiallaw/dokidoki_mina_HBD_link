@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>너에게 도착한 선물 🎁</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Gaegu:wght@400;700&family=Do+Hyeon&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(120% 90% at 50% 0%,#33306b 0%,#17163a 60%,#0e0d26 100%) fixed;color:#fff8ec;font-family:'Gowun Dodum',system-ui,sans-serif;display:flex;justify-content:center;padding:28px 18px;overflow-x:hidden}
+h1,h2,button{font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400}
+main{width:100%;max-width:420px;margin:auto 0;position:relative;z-index:1;text-align:center}
+section{animation:up .6s ease both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+h1{font-size:30px;line-height:1.35;word-break:keep-all}
+.sub{color:#c9c6ee;margin-top:8px;font-size:15px}
+.paper{background:#fff8ec;color:#2b2950;border-radius:20px;padding:22px;margin-top:22px;text-align:left;box-shadow:0 18px 40px #0006}
+label{display:block;margin-bottom:16px;font-size:16px;word-break:keep-all}
+input{width:100%;margin-top:8px;padding:13px 14px;border:2px solid #ded8ee;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#2b2950}
+input:focus{outline:none;border-color:#6c5ce7}
+.hint{display:block;font-size:13px;color:#8a7fb0;margin-top:6px}
+button,.btn{display:inline-block;width:100%;border:0;border-radius:14px;padding:15px;font-size:18px;background:#ffce54;color:#2b2950;cursor:pointer;text-decoration:none;font-family:'Jua',sans-serif}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ghost{background:transparent;color:#c9c6ee;margin-top:10px;font-size:15px}
+#err{min-height:22px;color:#d6336c;text-align:center;margin-top:12px;font-size:14px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+.stamp{display:inline-block;margin-top:30vh;border:4px solid #7ef0b5;color:#7ef0b5;border-radius:16px;padding:14px 22px;font:26px 'Jua',sans-serif;animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-20deg)}to{transform:rotate(-7deg)}}
+.letter{display:grid;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;line-height:1.85;font-size:17px;cursor:pointer}
+.letter>*{grid-area:1/1}
+#ghostText{visibility:hidden}
+.from{text-align:right;margin-top:16px;color:#6c5ce7}
+#next{margin-top:20px;transition:opacity .6s}
+#next.wait{opacity:0;pointer-events:none}
+.box{width:170px;height:170px;margin:36px auto 0;position:relative;cursor:pointer;background:none;padding:0;display:block;animation:wiggle 1.6s infinite}
+.box:before{content:"";position:absolute;inset:44px 12px 0;border-radius:8px;background:linear-gradient(90deg,#ff6b8b 42%,#ffce54 42% 58%,#ff6b8b 58%)}
+.box:after{content:"";position:absolute;left:0;right:0;top:28px;height:34px;border-radius:8px;background:linear-gradient(90deg,#ff85a1 43%,#ffd977 43% 57%,#ff85a1 57%)}
+.box i{position:absolute;top:2px;left:52px;width:34px;height:28px;border:8px solid #ffce54;border-radius:50% 50% 0 50%}
+.box i+i{left:84px;border-radius:50% 50% 50% 0}
+@keyframes wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
+.big{font:40px/1.4 'Jua',sans-serif;margin-top:25vh;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;text-shadow:0 4px 18px #000a;word-break:keep-all}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+.coupon{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;text-align:center}
+.coupon img{display:block;max-width:100%;max-height:62vh;margin:0 auto 14px;border-radius:8px}
+.coupon p{margin-bottom:14px;word-break:keep-all;white-space:pre-wrap}
+.small{font-size:13px;color:#c9c6ee;margin-top:12px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+:root{--title:'Jua',sans-serif;--body:'Gaegu','Jua',cursive}
+body{background:linear-gradient(#bfe9ff 0%,#e4f6ff 45%,#8fd0f5 100%) fixed;color:#14477a;font-family:var(--body);font-size:19px}
+body:before{content:"";position:fixed;left:0;right:0;bottom:0;height:120px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120'%3E%3Cpath d='M0 40Q50 10 100 40T200 40V120H0Z' fill='%236cc0ee'/%3E%3Cpath d='M0 75Q50 45 100 75T200 75V120H0Z' fill='%233f9fdb'/%3E%3C/svg%3E") repeat-x bottom;animation:sea 9s linear infinite}
+@keyframes sea{to{background-position:200px 100%}}
+body.night{background:linear-gradient(#0b1d4a,#16457c) fixed;color:#fff}
+body.night:before{opacity:.35}
+.bubble{position:fixed;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 12%,#ffffff55 40%,#ffffff22 70%);border:1px solid #fff;pointer-events:none;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh)}}
+h1,button,.btn{font-family:var(--title)}
+h1{font-size:34px;padding-bottom:4px;background:linear-gradient(#1b8be0 20%,#0b4f9e 55%,#35c2d8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 2px 0 #fff) drop-shadow(3px 4px 2px #0b4f9e55)}
+body.night h1{background:none;color:#fff;filter:drop-shadow(2px 3px 0 #1b8be0)}
+.sub,.small{color:#2b6599}
+body.night .small,body.night .ghost{color:#cfe6ff}
+.paper,.slide{background:#fff;color:#14477a;border:3px solid #3f9fdb;border-radius:10px;box-shadow:7px 8px 0 #0b4f9e33}
+input{border-color:#a9d6f2;color:#14477a}
+input:focus{border-color:#1b8be0}
+.hint{color:#4b83b3}
+.sub,.small,label,.hint{font-weight:700}.sub{font-size:20px}.small{font-size:17px}label{font-size:21px}.hint{font-size:17px}
+button,.btn{background:linear-gradient(#fff3a6,#ffd23f);color:#0b4f9e;border:2px solid #0b4f9e;border-radius:30px;font-size:19px;box-shadow:0 4px 0 #0b4f9e66}
+.ghost{background:transparent;border:0;box-shadow:none;color:#0b4f9e}
+.stamp{border-color:#0b4f9e;color:#0b4f9e;background:#fff;font-family:var(--title)}
+.slide{margin-top:18px;overflow:hidden;text-align:center;touch-action:pan-y}
+.bar{background:linear-gradient(90deg,#1b8be0,#7fd0f7);color:#fff;font-family:var(--title);font-size:16px;text-align:left;padding:7px 14px}
+.slide img{display:block;width:100%;height:min(48vh,420px);object-fit:contain;background:#eef8ff}
+.slide h2{font:22px var(--title);margin:14px 14px 0;word-break:keep-all}
+.slide p{padding:8px 16px 16px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;line-height:1.55;font-size:20px}
+.slide.flip{animation:flip .4s ease}
+@keyframes flip{from{opacity:.1;transform:translateX(24px)}}
+.nav{display:flex;gap:10px;margin-top:20px}
+.letter{font-size:21px;line-height:1.7}
+.from{color:#1b8be0}
+#mute{position:fixed;top:10px;right:10px;width:46px;height:46px;padding:0;z-index:5;border-radius:50%}
+
+:root{--title:'Black Han Sans','Do Hyeon',sans-serif!important;--body:'Gungsuh','GungSeo','궁서','Song Myung',serif!important}
+body{background:linear-gradient(#35b6ff,#c9f3ff 55%,#fffbd0) fixed;color:#000;font-size:18px}
+.bubble{display:none}
+h1{font-size:40px;line-height:1.3;background:linear-gradient(90deg,#ff0000,#ff8a00,#ffe600,#19c000,#0066ff,#b100ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(1px 1px 0 #000) drop-shadow(4px 4px 0 #7a7a7a);transform:skewY(-4deg);margin-bottom:14px}
+body.night h1{background:linear-gradient(#fff700,#ff7b00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub,.small,label,.hint{color:#000080;font-size:18px}
+body.night .small,body.night .ghost{color:#ff0}
+.paper,.slide{border:6px ridge #ffd700;border-radius:0;box-shadow:8px 8px 0 #0006;color:#000}
+input{border:3px inset #ccc;border-radius:0;color:#000}
+button,.btn{background:#d4d0c8;color:#000;border:4px outset #fff;border-radius:0;box-shadow:3px 3px 0 #0007;font-family:var(--title)}
+button:active{border-style:inset}
+.ghost{background:none;border:0;box-shadow:none;color:#0000ee;text-decoration:underline}
+.bar{background:linear-gradient(90deg,#000080,#1084d0);border-radius:0;font-size:18px}
+.slide h2{font-size:30px;color:#ff0000;text-shadow:2px 2px 0 #ffe600}
+.slide p,.letter{font-family:var(--body);color:#000080}
+.from{color:#ff00aa;font-size:22px}
+.stamp{border:8px double #e00000;color:#e00000;background:#fff;border-radius:50%;padding:40px 26px}
+.slide.flip{animation:spin .7s ease}
+@keyframes spin{from{transform:rotate(-540deg) scale(.05)}}
+#banner{position:fixed;top:0;left:0;right:0;z-index:4;background:#000;color:#ff0;font:17px var(--title);white-space:nowrap;overflow:hidden;padding:4px 0}
+#banner span{display:inline-block;padding-left:100%;animation:run 11s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+body{padding-top:56px}
+#mute{top:40px}
+.blink{animation:blink .8s steps(2,start) infinite;color:#ff0000;font:24px var(--title);margin-top:8px}
+@keyframes blink{to{visibility:hidden}}
+.clip{font-size:54px;display:inline-block;animation:turn 2.4s linear infinite}
+@keyframes turn{to{transform:rotateY(360deg)}}
+#yt{margin-top:22px;border:6px ridge #ffd700;background:#000;line-height:0}
+#yt iframe{width:100%;height:200px;border:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="banner" aria-hidden="true"><span>★☆★ 경 축 ★ 오늘은 생일입니다 ★ 모두 박수 👏👏👏 ★ 축 하 ★☆★</span></div>
+<button type="button" id="mute" aria-label="음악 켜고 끄기" hidden>🔊</button>
+<main>
+  <section id="gate">
+    <div class="clip">🎂</div>
+    <h1>본인 인증을<br>실시하겠읍니다</h1>
+    <p class="blink">※ 관계자 외 출입금지 ※</p>
+    <form class="paper" id="form" autocomplete="off">
+      <div id="qs"></div>
+      <button id="go">인증하기</button>
+      <p id="err" role="alert"></p>
+    </form>
+  </section>
+  <section id="ok" hidden><div class="stamp">참 잘했어요<br>본인 맞음</div></section>
+  <section id="bgmStep" hidden>
+    <div class="clip">🎧</div>
+    <h1>BGM 준비</h1>
+    <p class="blink">아래 ▶ 버튼을 꾹 눌러주세요</p>
+    <button type="button" id="bgmDone" style="margin-top:18px">틀었음! 다음 ▶▶</button>
+  </section>
+  <section id="album" hidden>
+    <h1 id="albumTitle"></h1>
+    <div class="slide" id="slide"><div class="bar" id="count"></div><img id="photo" alt="추억 사진"><h2 id="cap"></h2><p id="story"></p></div>
+    <div class="nav"><button type="button" id="prev">◀◀ 이전</button><button type="button" id="fwd">다음</button></div>
+  </section>
+  <section id="card" hidden>
+    <h1 id="title"></h1>
+    <div class="paper">
+      <div class="letter" id="letter"><div id="ghostText" aria-hidden="true"></div><div id="typed"></div></div>
+      <p class="from" id="from"></p>
+    </div>
+    <button id="next" class="wait">마지막 선물 받기 🎁</button>
+    <button type="button" class="ghost" id="again" hidden>사진 다시 보기</button>
+  </section>
+  <section id="gift" hidden>
+    <h1>선물 상자를 눌러 봐!</h1>
+    <button type="button" class="box" id="box" aria-label="선물 상자 열기"><i></i><i></i></button>
+  </section>
+  <section id="boom" hidden><div class="big" id="bigText"></div></section>
+  <section id="prize" hidden>
+    <h1>🎉 생일 선물 도착! 🎉</h1>
+    <div class="paper coupon">
+      <img id="coupon" alt="기프티콘">
+      <p id="note"></p>
+      <a class="btn" id="save">기프티콘 저장하기</a>
+    </div>
+    <p class="small">저장이 안 되면 이미지를 길게 누르거나 화면을 캡처해 줘</p>
+    <button class="ghost" id="back">편지 다시 보기</button>
+  </section>
+  <div id="yt" hidden></div>
+</main>
+<script src="data.js"></script>
+<script>
+// 배경음악 유튜브 영상 ID (주소의 v= 뒤에 있는 값)
+const YOUTUBE_ID = 'Sqf5MczE3Rg';
+const $ = id => document.getElementById(id);
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const norm = s => s.normalize('NFC').replace(/\s+/g,'').toLowerCase();
+let data, idx = 0, fails = 0, timer, ac;
+const FONTS = {gaegu:["'Jua'","'Gaegu'"], jua:["'Jua'","'Jua'"], retro:["'Do Hyeon'","'Song Myung'"]};
+const font = FONTS[CFG.font] || FONTS.gaegu;
+document.documentElement.style.setProperty('--title', font[0]+',sans-serif');
+document.documentElement.style.setProperty('--body', font[1]+",'Jua',sans-serif");
+for (let i=0;i<10;i++){
+  const d = document.createElement('div'), s = 10 + Math.random()*30;
+  d.className = 'bubble';
+  d.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*95}%;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;
+  document.body.appendChild(d);
+}
+async function startMusic(bgm){
+  if (!ac || !bgm || bgm.type !== 'file') return;
+  try {
+    const buf = await ac.decodeAudioData(bytes(bgm.src.split(',')[1]).buffer);
+    const src = ac.createBufferSource(), vol = ac.createGain();
+    src.buffer = buf; src.loop = true; vol.gain.value = .6;
+    src.connect(vol).connect(ac.destination); src.start();
+    $('mute').hidden = false;
+  } catch(e) {}
+}
+
+CFG.questions.forEach((q,i) => {
+  const l = document.createElement('label');
+  l.textContent = q.q;
+  const inp = document.createElement('input');
+  inp.required = true; inp.id = 'a' + i; l.appendChild(inp);
+  const h = document.createElement('span');
+  h.className = 'hint'; h.hidden = true; h.textContent = q.hint ? '힌트: ' + q.hint : '';
+  l.appendChild(h); $('qs').appendChild(l);
+});
+
+async function unlock(answers){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(answers.map(norm).join('\u0001')), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:bytes(CFG.salt), iterations:CFG.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:bytes(CFG.iv)}, key, bytes(CFG.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+function show(id){
+  document.querySelectorAll('section').forEach(s => s.hidden = s.id !== id);
+  window.scrollTo(0,0);
+}
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('go');
+  // 소리는 버튼을 누른 순간에 켜야 휴대폰에서 재생돼요
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (AC){ ac = ac || new AC(); ac.resume(); }
+  btn.disabled = true; btn.textContent = '확인 중…'; $('err').textContent = '';
+  try {
+    if (!window.crypto || !crypto.subtle) throw new Error('nocrypto');
+    data = await unlock(CFG.questions.map((_,i) => $('a'+i).value));
+    data.bgm = {type:'youtube', src:YOUTUBE_ID};
+    document.activeElement.blur();
+    show('ok');
+    setTimeout(openCard, 1600);
+  } catch(err) {
+    fails++;
+    $('err').textContent = err.message === 'nocrypto' ? '이 브라우저에서는 열 수 없어. 크롬이나 사파리로 열어 줘!'
+      : ['어라? 너 진짜 맞아? 🤨','다시 한번 잘 생각해 봐!',CFG.questions.some(q=>q.hint) ? '힌트를 보여 줄게 👀' : '천천히 떠올려 봐!'][Math.min(fails-1,2)];
+    if (fails >= 3) document.querySelectorAll('.hint').forEach(h => h.hidden = !h.textContent);
+    const f = $('form'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    btn.disabled = false; btn.textContent = '인증하기';
+  }
+});
+
+function openCard(){
+  startMusic(data.bgm);
+  if (data.bgm.type === 'youtube'){
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + data.bgm.src + '?playsinline=1&autoplay=1&loop=1&playlist=' + data.bgm.src;
+    f.allow = 'autoplay; encrypted-media'; f.title = '배경음악';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    $('yt').appendChild(f); $('yt').hidden = false; show('bgmStep');
+  } else startShow();
+}
+function startShow(){
+  if (data.photos.length){ $('again').hidden = false; openAlbum(); } else openLetter();
+}
+$('bgmDone').onclick = startShow;
+function openAlbum(){
+  $('albumTitle').textContent = (data.name ? data.name + ', ' : '') + '생일 축하해!';
+  showSlide(0); show('album');
+}
+function openLetter(){
+  $('title').textContent = data.from ? '너에게 쓰는 편지' : '생일 편지';
+  $('ghostText').textContent = data.message;
+  $('from').textContent = data.from ? 'From. ' + data.from : '';
+  show('card');
+  const chars = Array.from(data.message); let n = 0;
+  clearInterval(timer);
+  timer = setInterval(() => {
+    $('typed').textContent = chars.slice(0, ++n).join('');
+    if (n >= chars.length) finishLetter();
+  }, 55);
+}
+function finishLetter(){
+  clearInterval(timer);
+  $('typed').textContent = data.message;
+  $('next').classList.remove('wait');
+}
+$('letter').onclick = finishLetter;
+
+function showSlide(i){
+  idx = i;
+  const p = data.photos[i];
+  $('photo').src = p.src;
+  $('cap').textContent = p.caption; $('cap').hidden = !p.caption;
+  $('story').textContent = p.text; $('story').hidden = !p.text;
+  $('count').textContent = `📎 제${i+1}장. 우리의 추억 (${i+1}/${data.photos.length})`;
+  $('prev').hidden = i === 0;
+  $('fwd').textContent = i === data.photos.length-1 ? '편지 읽기 ▶▶' : '다음 ▶▶';
+  const s = $('slide'); s.classList.remove('flip'); void s.offsetWidth; s.classList.add('flip');
+}
+const forward = () => idx < data.photos.length-1 ? showSlide(idx+1) : openLetter();
+const backward = () => idx > 0 && showSlide(idx-1);
+$('fwd').onclick = forward;
+$('prev').onclick = backward;
+let sx = 0, sy = 0;
+$('slide').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+$('slide').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? (idx < data.photos.length-1 && forward()) : backward();
+});
+$('again').onclick = () => { clearInterval(timer); openAlbum(); };
+$('mute').onclick = () => {
+  const on = ac.state === 'running';
+  on ? ac.suspend() : ac.resume();
+  $('mute').textContent = on ? '🔇' : '🔊';
+};
+
+$('next').onclick = () => show('gift');
+$('box').onclick = () => {
+  $('bigText').textContent = (data.name ? data.name + '!\n' : '') + '생일 축하해 🥳';
+  $('bigText').style.whiteSpace = 'pre-line';
+  document.body.classList.add('night');
+  show('boom');
+  fireworks(true);
+  setTimeout(() => {
+    if (data.gift){ $('coupon').src = data.gift; $('save').href = data.gift; $('save').download = 'birthday-gift.' + (data.gift.slice(11, data.gift.indexOf(';')) || 'png'); }
+    else { $('coupon').alt = '(여기에 기프티콘이 보여요)'; $('save').hidden = true; }
+    $('note').textContent = data.note;
+    show('prize');
+  }, 3200);
+};
+$('back').onclick = () => { fireworks(false); document.body.classList.remove('night'); show('card'); finishLetter(); };
+
+/* 폭죽 */
+const cv = $('fx'), cx = cv.getContext('2d');
+let parts = [], running = false, raf, shooter;
+function size(){ const r = devicePixelRatio || 1; cv.width = innerWidth*r; cv.height = innerHeight*r; cx.setTransform(r,0,0,r,0,0); }
+addEventListener('resize', size); size();
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(x,y){
+  const hue = Math.random()*360, n = calm ? 24 : 90;
+  for (let i=0;i<n;i++){
+    const a = Math.PI*2*i/n, v = Math.random()*5 + 1.5;
+    parts.push({x,y,vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, fade:.008+Math.random()*.012, c:`hsl(${hue+Math.random()*40},100%,${60+Math.random()*25}%)`});
+  }
+}
+const randomBurst = () => burst(innerWidth*(.12+Math.random()*.76), innerHeight*(.08+Math.random()*.5));
+function frame(){
+  cx.globalCompositeOperation = 'destination-out';
+  cx.fillStyle = 'rgba(0,0,0,.22)'; cx.fillRect(0,0,innerWidth,innerHeight);
+  cx.globalCompositeOperation = 'lighter';
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts){
+    p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy*.97 + .06; p.life -= p.fade;
+    cx.globalAlpha = Math.max(p.life,0); cx.fillStyle = p.c;
+    cx.beginPath(); cx.arc(p.x,p.y,2.4,0,7); cx.fill();
+  }
+  cx.globalAlpha = 1;
+  raf = requestAnimationFrame(frame);
+}
+function fireworks(on){
+  clearInterval(shooter); cancelAnimationFrame(raf); running = on; parts = [];
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  if (!on) return;
+  frame(); randomBurst(); randomBurst(); randomBurst();
+  let t = 0;
+  shooter = setInterval(() => { t++; if (t < 10 || t % 4 === 0) randomBurst(); }, 380);
+}
+</script>
+</body>
+</html>
